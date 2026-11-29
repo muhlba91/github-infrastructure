@@ -1,0 +1,27 @@
+---
+name: mcp-servers
+description: "MCP servers as a Claude Code plugin and snippets for other agents"
+visibility: public
+protected: true
+topics:
+  - mcp
+  - mcp-servers
+  - claude-code
+  - agent-tools
+
+rulesets:
+  branch:
+    enabled: true
+    requiredChecks:
+      - Dependency Review
+      - Conform
+      - Markdownlint
+      - Actionlint
+      - Ruff
+      - Generated Files
+      - Test
+      - Secret Scan
+
+accessPermissions:
+  vault:
+    enabled: false
