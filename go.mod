@@ -3,7 +3,7 @@ module github.com/muhlba91/github-infrastructure
 go 1.27.4
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261129164131-50b486787647
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20261201073034-0161ee003e1b
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.55.0
 	github.com/pulumi/pulumi-gcp/sdk/v10 v10.5.0
 	github.com/pulumi/pulumi-github/sdk/v6 v6.15.1
