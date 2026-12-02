@@ -244,6 +244,8 @@ github.com/pulumiverse/pulumi-scaleway/sdk v1.62.1 h1:wfaOtBao7ywfZPm9j9B0Z/51BR
 github.com/pulumiverse/pulumi-scaleway/sdk v1.62.1/go.mod h1:4e/zgNK/Agrz4p51JrouKOJUcy5hx2NxawhylW8+ld4=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.63.0 h1:yCqL1PStkB7SQC9ptkZMOnSXNUIl6Yij+R+q15CqItw=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.63.0/go.mod h1:T+jlgXIkIkMPPBAQRN2LWwYIuofb+d14xGSDXUVGJgM=
+github.com/pulumiverse/pulumi-scaleway/sdk v1.64.0 h1:3aHsfiWm8wJiFObT+wBtlfToSMUU4x+m1+eTXxP9SnI=
+github.com/pulumiverse/pulumi-scaleway/sdk v1.64.0/go.mod h1:T+jlgXIkIkMPPBAQRN2LWwYIuofb+d14xGSDXUVGJgM=
 github.com/pulumiverse/pulumi-time/sdk v0.1.0 h1:xfi9HKDgV+GgDxQ23oSv9KxC3DQqViGTcMrJICRgJv0=
 github.com/pulumiverse/pulumi-time/sdk v0.1.0/go.mod h1:NUa1zA74DF002WrM6iF111A6UjX9knPpXufVRvBwNyg=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
