@@ -3,9 +3,9 @@ module github.com/muhlba91/github-infrastructure
 go 1.27.4
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261201230443-42c667a72d18
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20261203021049-5cfa2a157bb2
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.55.0
-	github.com/pulumi/pulumi-gcp/sdk/v10 v10.5.0
+	github.com/pulumi/pulumi-gcp/sdk/v10 v10.6.0
 	github.com/pulumi/pulumi-github/sdk/v6 v6.15.1
 	github.com/pulumi/pulumi-tailscale/sdk v0.30.0
 	github.com/pulumi/pulumi-vault/sdk/v7 v7.14.1
