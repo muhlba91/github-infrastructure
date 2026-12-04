@@ -15,6 +15,7 @@ rulesets:
       - Conform
       - YAMLLint
       - Shellcheck
+      - Markdown Lint
       - Gitleaks
       - Chezmoi
       - Brewfile

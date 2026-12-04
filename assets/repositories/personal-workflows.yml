@@ -16,7 +16,7 @@ rulesets:
       - Dependency Review
       - Conform
       - Shellcheck
-      - Markdownlint
+      - Markdown Lint
       - Actionlint
       - Ruff
       - Rules

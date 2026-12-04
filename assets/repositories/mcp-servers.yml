@@ -15,7 +15,7 @@ rulesets:
     requiredChecks:
       - Dependency Review
       - Conform
-      - Markdownlint
+      - Markdown Lint
       - Actionlint
       - Ruff
       - Generated Files
