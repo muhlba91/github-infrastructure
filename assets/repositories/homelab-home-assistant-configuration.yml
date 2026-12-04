@@ -14,12 +14,19 @@ rulesets:
     enabled: true
     requiredChecks:
       - Dependency Review
-      - Lint YAML
-      - Shellcheck
+      - lint:actions
+      - lint:js
+      - lint:markdown
+      - lint:notice
+      - lint:python
+      - lint:shell
+      - lint:yaml
+      - test:js
+      - test:lifecycle
+      - test:python
       - Verify Home Assistant Configuration (stable, vie)
       - Verify Home Assistant Configuration (beta, vie)
       - Verify Home Assistant Configuration (dev, vie)
-      - actionlint
 
 accessPermissions:
   vault:
