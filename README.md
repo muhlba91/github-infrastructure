@@ -40,6 +40,7 @@ come from Vault. The secrets are read with [fnox](https://fnox.jdx.dev) from Goo
 
 - **CI:** Google credentials from workload identity (managed by this repository itself); a step loads the secrets into
   the job's environment.
+
 - **Locally:** with your Application Default Credentials (`gcloud auth application-default login`) and, for AWS, your IAM Identity Center login (`aws sso login --profile ci-assume`):
 
   ```bash

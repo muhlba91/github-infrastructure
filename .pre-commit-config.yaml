@@ -50,12 +50,14 @@ repos:
         language: system
         entry: shellcheck
         types: [shell]
-  - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.50.1
+  - repo: local
     hooks:
-      - id: markdownlint
+      - id: rumdl
+        name: rumdl
+        entry: mise exec -- rumdl check
+        language: system
+        types: [markdown]
         exclude: ^LICENSE\.md$
-        language_version: 24.22.1
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.38.0
     hooks:

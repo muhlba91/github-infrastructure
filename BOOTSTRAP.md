@@ -60,9 +60,12 @@ Non-secret configuration (regions, Google project, Scaleway organization and pro
 ## Order (day 1)
 
 1. Prerequisites above.
+
 2. The core infrastructure repository (`muehlbachler-core-infrastructure`, Vault) is deployed first: this program reads
    Vault's root token from its stack's outputs and writes the other repositories' secrets into Vault.
+
 3. `bootstrap/seed-secrets.sh`, then `bootstrap/seed-secrets.sh --check`.
+
 4. This repository, with the lease skipped because the AWS CI role does not exist yet (your Identity Center session assumes the roles in `aws.account` directly):
 
    ```bash
@@ -72,7 +75,9 @@ Non-secret configuration (regions, Google project, Scaleway organization and pro
    ```
 
    It also creates its own CI identities and writes the `GOOGLE_CLOUD_*` and `AWS_*` secrets into its GitHub repository.
+
 5. Seed the role's ARN (`aws iam list-roles`, name `ci-github-infrastruct-<suffix>`) with `bootstrap/seed-secrets.sh`; the other secrets are kept.
+
 6. Day 2: CI of this repository (and of all others) works, and `fnox exec -- pulumi preview --stack prod` assumes the CI role from your Identity Center login.
 
 ## Notes
