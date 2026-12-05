@@ -11,7 +11,7 @@ go = "1.27.4"
 golangci-lint = "2.15.0"
 pulumi = "3.279.0"
 shellcheck = "0.12.0"
-rumdl = "0.3.10"
+rumdl = "v0.3.11"
 
 [env]
 # bootstrap repository: never use the developer machines' `dev` fnox profile, which reads from Vault (see BOOTSTRAP.md)
