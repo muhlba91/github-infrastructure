@@ -1,6 +1,6 @@
 ---
 name: postgresql-vchord-extension-container
-description: "A CloudNativePG extension image providing vchord for PostgreSQL"
+description: "DEPRECATED: A CloudNativePG extension image providing vchord for PostgreSQL"
 visibility: public
 protected: true
 topics:
@@ -8,19 +8,11 @@ topics:
   - vchord
   - cloudnative-pg
   - container
+  - deprecated
 
 rulesets:
   branch:
     enabled: true
-    requiredChecks:
-      - Dependency Review
-      - Conform
-      - Lint Dockerfile
-      - Scan Secrets
-      - Lint Shell
-      - Markdown Lint
-      - Build and Test Container Image (19)
-      - actionlint
 
 accessPermissions:
   vault:
