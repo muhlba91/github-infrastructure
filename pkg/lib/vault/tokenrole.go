@@ -5,12 +5,13 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi-vault/sdk/v7/go/vault/tokenauth"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 // defaultTokenRoleExplicitMaxTTL is the default hard maximum TTL of tokens created through a token role (4 hours).

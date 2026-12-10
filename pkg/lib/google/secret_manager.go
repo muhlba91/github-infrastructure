@@ -3,13 +3,14 @@ package google
 import (
 	"fmt"
 
-	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/organizations"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/projects"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/serviceaccount"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 )
 
 // secretManagerService is the Secret Manager API, enabled in all projects (defaultServices).

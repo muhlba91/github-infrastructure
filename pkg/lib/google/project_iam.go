@@ -4,9 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
-	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/random"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp"
@@ -14,6 +11,10 @@ import (
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/serviceaccount"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
+	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 )
 
 // createProjectIAM creates IAM roles and service accounts for Continuous Integration in the specified Google Cloud project.

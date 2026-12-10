@@ -5,11 +5,12 @@ import (
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	tsProvider "github.com/pulumi/pulumi-tailscale/sdk/go/tailscale"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 // maxOauthDescriptionLength defines the maximum length for the Tailscale OAuth client description.

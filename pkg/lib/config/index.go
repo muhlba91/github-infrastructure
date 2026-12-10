@@ -10,6 +10,8 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 	"github.com/rs/zerolog/log"
 
+	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/google"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
@@ -18,7 +20,6 @@ import (
 	vaultConf "github.com/muhlba91/github-infrastructure/pkg/model/config/vault"
 	vaultData "github.com/muhlba91/github-infrastructure/pkg/model/vault"
 	"github.com/muhlba91/github-infrastructure/pkg/util"
-	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 )
 
 //nolint:gochecknoglobals // global configuration is acceptable here

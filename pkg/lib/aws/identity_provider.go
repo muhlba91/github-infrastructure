@@ -4,13 +4,14 @@ import (
 	"fmt"
 	"maps"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/metadata"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
 )
 
 // ConfigureIdentityProviders sets up identity providers for AWS accounts associated with the repositories.

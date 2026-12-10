@@ -5,6 +5,10 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+	vaultProvider "github.com/pulumi/pulumi-vault/sdk/v7/go/vault"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
 	"github.com/muhlba91/github-infrastructure/pkg/lib/aws"
 	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
 	ghRepos "github.com/muhlba91/github-infrastructure/pkg/lib/github/repositories"
@@ -15,9 +19,6 @@ import (
 	"github.com/muhlba91/github-infrastructure/pkg/lib/tailscale"
 	"github.com/muhlba91/github-infrastructure/pkg/lib/vault"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
-	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
-	vaultProvider "github.com/pulumi/pulumi-vault/sdk/v7/go/vault"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // main is the entry point of the Pulumi program.

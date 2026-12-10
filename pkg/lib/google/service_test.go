@@ -6,12 +6,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/google"
-	googleConf "github.com/muhlba91/github-infrastructure/pkg/model/config/google"
-	googleModel "github.com/muhlba91/github-infrastructure/pkg/model/google"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/google"
+	googleConf "github.com/muhlba91/github-infrastructure/pkg/model/config/google"
+	googleModel "github.com/muhlba91/github-infrastructure/pkg/model/google"
 )
 
 // serviceMocks records the created gcp:projects/service:Service resources as "<project>/<service>".

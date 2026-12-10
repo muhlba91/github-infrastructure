@@ -4,9 +4,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/rs/zerolog/log"
 	"gopkg.in/yaml.v3"
+
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 // ParseRepositoriesFromFiles reads the repository configuration files from the specified directory.

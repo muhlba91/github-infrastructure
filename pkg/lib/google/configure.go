@@ -4,15 +4,16 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/rs/zerolog/log"
+
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 	googleConf "github.com/muhlba91/github-infrastructure/pkg/model/config/google"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
 	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/github-infrastructure/pkg/model/google"
-	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
-	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/rs/zerolog/log"
 )
 
 // Configure sets up Google Cloud resources based on the provided configuration.

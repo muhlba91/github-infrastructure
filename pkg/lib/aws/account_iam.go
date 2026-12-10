@@ -6,10 +6,6 @@ import (
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
-	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
 	libPolicy "github.com/muhlba91/pulumi-shared-library/pkg/lib/aws/iam/policy"
 	libRole "github.com/muhlba91/pulumi-shared-library/pkg/lib/aws/iam/role"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/random"
@@ -17,6 +13,11 @@ import (
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
+	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
 )
 
 // createAccountIAM creates AWS IAM roles for Continuous Integration for the specified repository account.

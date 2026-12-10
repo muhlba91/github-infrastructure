@@ -6,13 +6,14 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/vault/approle"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/vault/policy"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/template"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 const (

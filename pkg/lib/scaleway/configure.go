@@ -5,13 +5,14 @@ import (
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
-	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
-	"github.com/muhlba91/github-infrastructure/pkg/model/scaleway"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	scw "github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway"
 	"github.com/rs/zerolog/log"
+
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
+	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
+	"github.com/muhlba91/github-infrastructure/pkg/model/scaleway"
 )
 
 // Configure sets up Scaleway resources based on the provided configuration.

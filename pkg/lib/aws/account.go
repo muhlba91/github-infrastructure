@@ -1,13 +1,14 @@
 package aws
 
 import (
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/rs/zerolog/log"
+
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
 	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
-	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/rs/zerolog/log"
 )
 
 // configureAccount sets up AWS resources for a specific repository account.

@@ -3,13 +3,14 @@ package google
 import (
 	"fmt"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
-	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/serviceaccount"
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/storage"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
+	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 )
 
 // createHMACKey creates an HMAC key for the specified Google Cloud project and writes it to the secret store.

@@ -1,12 +1,13 @@
 package scaleway
 
 import (
-	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
-	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
-	"github.com/muhlba91/github-infrastructure/pkg/model/scaleway"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	scw "github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
+	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
+	"github.com/muhlba91/github-infrastructure/pkg/model/scaleway"
 )
 
 // configureProject sets up Scaleway project resources based on the provided configuration.

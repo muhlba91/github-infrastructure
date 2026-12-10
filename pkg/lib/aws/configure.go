@@ -5,14 +5,15 @@ import (
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
-	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
-	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	awsModel "github.com/muhlba91/github-infrastructure/pkg/model/aws"
+	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 // Configure sets up AWS resources based on the provided configuration.

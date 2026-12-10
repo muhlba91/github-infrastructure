@@ -6,8 +6,6 @@ import (
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
-	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
-	scalewayModel "github.com/muhlba91/github-infrastructure/pkg/model/scaleway"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/scaleway/iam/policy"
 	scwmodel "github.com/muhlba91/pulumi-shared-library/pkg/model/scaleway/iam/application"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/scaleway/iam/application"
@@ -15,6 +13,9 @@ import (
 	scw "github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway"
 	"github.com/pulumiverse/pulumi-scaleway/sdk/go/scaleway/iam"
 	"github.com/rs/zerolog/log"
+
+	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
+	scalewayModel "github.com/muhlba91/github-infrastructure/pkg/model/scaleway"
 )
 
 // createProjectIAM creates IAM roles and service accounts for Continuous Integration in the specified Scaleway project.

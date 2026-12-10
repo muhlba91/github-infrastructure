@@ -26,7 +26,7 @@ formatters:
       # with the given prefixes are grouped after 3rd-party packages.
       # Default: []
       local-prefixes:
-        - github.com/muhlba91/muehlbachler-shared-services
+        - github.com/muhlba91/github-infrastructure
 
     golines:
       # Target maximum line length.

@@ -1,9 +1,10 @@
 package repositories
 
 import (
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 
 	libRuleset "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/ruleset"
 )

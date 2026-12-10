@@ -6,16 +6,17 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
-	vaultConf "github.com/muhlba91/github-infrastructure/pkg/model/config/vault"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/vault/store"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi-vault/sdk/v7/go/vault"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
+	vaultConf "github.com/muhlba91/github-infrastructure/pkg/model/config/vault"
 )
 
 // ConfigureStores configures Vault secret stores for the given GitHub repositories.

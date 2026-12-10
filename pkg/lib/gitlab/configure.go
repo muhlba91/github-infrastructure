@@ -6,11 +6,12 @@ import (
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/gitlab/groupaccesstoken"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 // Configure sets up GitLab configurations for the specified repositories.

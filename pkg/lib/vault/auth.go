@@ -4,10 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
-	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
-	vaultConf "github.com/muhlba91/github-infrastructure/pkg/model/config/vault"
 	ghSecret "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/actions/secret"
 	vaultSecret "github.com/muhlba91/pulumi-shared-library/pkg/lib/vault/secret"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/template"
@@ -16,6 +12,11 @@ import (
 	"github.com/pulumi/pulumi-vault/sdk/v7/go/vault/jwt"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
+	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
+	vaultConf "github.com/muhlba91/github-infrastructure/pkg/model/config/vault"
 )
 
 // defaultTokenTTL is the default time-to-live for Vault tokens issued to GitHub repositories.

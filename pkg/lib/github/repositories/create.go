@@ -3,13 +3,14 @@ package repositories
 import (
 	"fmt"
 
+	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/rs/zerolog/log"
+
 	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repositories"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	ghUtils "github.com/muhlba91/github-infrastructure/pkg/util/github"
-	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/rs/zerolog/log"
 
 	libRepo "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"

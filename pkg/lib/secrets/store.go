@@ -7,9 +7,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
-	libVault "github.com/muhlba91/github-infrastructure/pkg/lib/vault"
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 	ghSecret "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/actions/secret"
 	vaultSecret "github.com/muhlba91/pulumi-shared-library/pkg/lib/vault/secret"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
@@ -17,6 +14,10 @@ import (
 	"github.com/pulumi/pulumi-vault/sdk/v7/go/vault"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
+	libVault "github.com/muhlba91/github-infrastructure/pkg/lib/vault"
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
 // nonAlphanumeric matches the characters GitHub doesn't allow in secret names.

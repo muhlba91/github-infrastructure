@@ -7,10 +7,6 @@ import (
 	"regexp"
 	"slices"
 
-	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
-	libVault "github.com/muhlba91/github-infrastructure/pkg/lib/vault"
-	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
-	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/google/iam/role"
 	gsa "github.com/muhlba91/pulumi-shared-library/pkg/lib/google/iam/serviceaccount"
 	rModel "github.com/muhlba91/pulumi-shared-library/pkg/model/rotation"
@@ -18,6 +14,11 @@ import (
 	"github.com/pulumi/pulumi-gcp/sdk/v10/go/gcp/serviceaccount"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
+	libVault "github.com/muhlba91/github-infrastructure/pkg/lib/vault"
+	repoConf "github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
+	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 )
 
 // serviceAccountIDPattern is Google's rule for service account IDs: 6-30 characters, lowercase letters, digits and

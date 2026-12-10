@@ -3,8 +3,9 @@ package aws
 import (
 	"fmt"
 
-	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+
+	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
 )
 
 const (
