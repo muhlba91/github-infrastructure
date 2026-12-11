@@ -1,6 +1,6 @@
 ---
 name: onyx-homeassistant-integration
-description: "Home Assistant (HACS) integration for Hella's ONYX.CENTER"
+description: "Home Assistant Marketplace integration for Hella's ONYX.CENTER"
 visibility: public
 protected: true
 enableDiscussions: true
@@ -8,6 +8,7 @@ topics:
   - homeassistant
   - onyx
   - hacs
+  - marketplace
   - hella
   - homeassistant-integration
 
