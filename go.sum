@@ -232,6 +232,8 @@ github.com/pulumi/pulumi-aws/sdk/v7 v7.55.0 h1:Y4298KjPEe/8eIctEqMLmPuOluWp4NNeU
 github.com/pulumi/pulumi-aws/sdk/v7 v7.55.0/go.mod h1:KYttMyRXXTvk/DO4D07yJb3dFzsmloqqUPoaJ1Ocl/Y=
 github.com/pulumi/pulumi-aws/sdk/v7 v7.56.0 h1:MVjvYSyhy9UBhxKWrn4dc/PlRFVKwt3VXCnK8xJpi7Q=
 github.com/pulumi/pulumi-aws/sdk/v7 v7.56.0/go.mod h1:eC8LknfoKsmHq26TqNFu2JLQbyGESESwvxrPPzHWJ+s=
+github.com/pulumi/pulumi-aws/sdk/v7 v7.57.0 h1:QBZkPJ/HALZxSQZs0gmeBapE2cVnqfcUTk9SKfDojd8=
+github.com/pulumi/pulumi-aws/sdk/v7 v7.57.0/go.mod h1:u5tjEU8ZVZ4p0E48fjqaWb9qKtd6PmitvVjUTk3Io8Q=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261112.0 h1:ntbtYXGdta8ZwVqEcw7K2rcbJXVSP34AWg7DsY08u3k=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261112.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261125.0 h1:2/3+TlWgJyzi+jiq1EoaQ37i7AqVbmyDBtVV6r+hwoc=
