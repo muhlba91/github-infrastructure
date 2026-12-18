@@ -11,6 +11,12 @@ topics:
 rulesets:
   branch:
     enabled: true
+    requiredChecks:
+      - Dependency Review
+      - Conform
+      - Markdown Lint
+      - Actionlint
+      - Secret Scan
 
 accessPermissions:
   vault:
