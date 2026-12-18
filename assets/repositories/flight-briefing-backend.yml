@@ -1,0 +1,17 @@
+---
+name: flight-briefing-backend
+description: "Advisory VFR pre-flight briefing assistant: backend"
+visibility: public
+protected: true
+topics:
+  - flight-briefing
+  - vfr
+  - aviation
+
+rulesets:
+  branch:
+    enabled: true
+
+accessPermissions:
+  vault:
+    enabled: false
