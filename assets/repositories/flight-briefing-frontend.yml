@@ -16,7 +16,14 @@ rulesets:
       - Conform
       - Markdown Lint
       - Actionlint
+      - Containerfile Lint
       - Secret Scan
+      - Lint
+      - Test
+      - Build
+      - CSP Test
+      - Trivy
+      - Container Build
 
 accessPermissions:
   vault:

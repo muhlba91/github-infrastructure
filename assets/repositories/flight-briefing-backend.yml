@@ -16,7 +16,15 @@ rulesets:
       - Conform
       - Markdown Lint
       - Actionlint
+      - Containerfile Lint
       - Secret Scan
+      - Go Lint
+      - Unit Tests
+      - Build
+      - Container Build
+      - Generated Code
+      - Go Vulnerability Check
+      - Trivy
 
 accessPermissions:
   vault:
