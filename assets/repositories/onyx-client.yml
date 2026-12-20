@@ -19,6 +19,7 @@ rulesets:
       - Tests
       - Mutations
       - actionlint
+      - rumdl
 
 accessPermissions:
   vault:
