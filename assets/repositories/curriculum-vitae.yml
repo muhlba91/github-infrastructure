@@ -10,6 +10,8 @@ rulesets:
   branch:
     enabled: true
     requiredChecks:
+      - Conform
+      - Typstyle
       - Compile PDF
       - actionlint
 

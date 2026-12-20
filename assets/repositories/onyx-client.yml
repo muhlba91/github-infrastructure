@@ -13,9 +13,11 @@ rulesets:
     enabled: true
     requiredChecks:
       - Dependency Review
+      - Conform
       - Build
       - Checks
       - Tests
+      - Mutations
       - actionlint
 
 accessPermissions:

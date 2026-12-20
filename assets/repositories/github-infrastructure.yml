@@ -15,6 +15,7 @@ rulesets:
     enabled: true
     requiredChecks:
       - Dependency Review
+      - Conform
       - YAMLLint
       - Lint
       - Unit Tests

@@ -15,6 +15,7 @@ rulesets:
     enabled: true
     requiredChecks:
       - Dependency Review
+      - Conform
       - Lint
       - Unit Tests
       - actionlint
