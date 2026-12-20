@@ -214,6 +214,8 @@ github.com/muhlba91/pulumi-shared-library v0.0.0-20261214085821-2b943db031ab h1:
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261214085821-2b943db031ab/go.mod h1:4pBArDTO5yU7tVCtFHLSuKhXTJbKuOD5enLikNtsf4s=
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261215071854-b27050a6b848 h1:N/3y62r01S9DvktxTlFl3wt8epJYnS1uTw4PAGgYZuM=
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261215071854-b27050a6b848/go.mod h1:WeKAnN8FIV47KM4VfxptpxET2CX7WFq30cIKEnDji0k=
+github.com/muhlba91/pulumi-shared-library v0.0.0-20261219133701-6c384e109157 h1:HPUO51DHOUqiIZ8tBVEc0xnWtycTX5MLQYjur4457ss=
+github.com/muhlba91/pulumi-shared-library v0.0.0-20261219133701-6c384e109157/go.mod h1:vtPzevwSbvviigtvVtk2S+XIE52PJ1+sbkdunmAa/7E=
 github.com/opentracing/basictracer-go v1.1.0 h1:Oa1fTSBvAl8pa3U+IJYqrKm0NALwH9OsgwOqDv4xJW0=
 github.com/opentracing/basictracer-go v1.1.0/go.mod h1:V2HZueSJEp879yv285Aap1BS69fQMD+MNP1mRs6mBQc=
 github.com/opentracing/opentracing-go v1.1.0/go.mod h1:UkNAQd3GIcIGf0SeVgPpRdFStlNbqXla1AfSYxPUl2o=
@@ -246,6 +248,8 @@ github.com/pulumi/pulumi-cloud-sdk/go v1.20261125.0 h1:2/3+TlWgJyzi+jiq1EoaQ37i7
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261125.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261201.0 h1:ym38mM59KKkozIB8b2vl7dQcf3Kt/KPYouU38GjOCTY=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261201.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
+github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 h1:ajda1rnaG21j4+80SN2Zs8Yk0ehuQJdoURhJAgn6ULY=
+github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
 github.com/pulumi/pulumi-gcp/sdk/v10 v10.3.0 h1:IvH4LQ3rNhJcfLTA70bykwedht4tv99puMJf0z3k5lM=
 github.com/pulumi/pulumi-gcp/sdk/v10 v10.3.0/go.mod h1:JfEHD9pMb2aL+6eS+4UI3GcE0KbaBV8djr5j+vYoktI=
 github.com/pulumi/pulumi-gcp/sdk/v10 v10.5.0 h1:gx1HqA8dMJdEIxrRZrRwO/MWQoNivW+NV2UEDv39TxA=
@@ -258,6 +262,8 @@ github.com/pulumi/pulumi-gitlab/sdk/v10 v10.4.1 h1:458V4JaSV/5xiBh31V+bcFMY7EHnl
 github.com/pulumi/pulumi-gitlab/sdk/v10 v10.4.1/go.mod h1:SraDMS3pHnqxAbwJm28IlbgxxEaOXS2GhFWSqcg/Tik=
 github.com/pulumi/pulumi-gitlab/sdk/v10 v10.5.0 h1:ntK6m4RAOqtNAgTmfVWb2TeIjOiGmIN1aUPllteeEr4=
 github.com/pulumi/pulumi-gitlab/sdk/v10 v10.5.0/go.mod h1:H113RlVq0rRpwmRlWpWMkXJnnKhsGTXAmf8XMvbuplQ=
+github.com/pulumi/pulumi-gitlab/sdk/v10 v10.6.0 h1:E+UrLz4xXlExTE19TNnZ7wvkQPoYzDDf5IOfJsrYnHc=
+github.com/pulumi/pulumi-gitlab/sdk/v10 v10.6.0/go.mod h1:QRncRfU2mHQCf+2p3BIgsHhwLBwhE9Pq4nDiNSWbrNs=
 github.com/pulumi/pulumi-random/sdk/v4 v4.21.6 h1:BJwl6OVO9rVhHeiqJaujCOG7R4ZXBr0mypWNuuaCQfA=
 github.com/pulumi/pulumi-random/sdk/v4 v4.21.6/go.mod h1:DEp9uhlSMfmPZZ1qFBzUUv9K2fWZa9bB+e0bpjsE5IY=
 github.com/pulumi/pulumi-tailscale/sdk v0.30.0 h1:laGjg7paJOiSTjiPtItpuaPLsm5AQEPczJFcFfrIrDA=
@@ -274,12 +280,16 @@ github.com/pulumi/pulumi/sdk/v3 v3.279.0 h1:m9kWGlr/vIzYsJqGahBVw/se6Wobru8xjBeO
 github.com/pulumi/pulumi/sdk/v3 v3.279.0/go.mod h1:Hv5HOcBS2lpdiTZCn+cWsx0rbpUre8LJBvdXYLhr/BA=
 github.com/pulumi/pulumi/sdk/v3 v3.280.0 h1:wxyNaNXRfOZpbo2FRNuiKW4MIyE2n9/STZkNLUJ4M2o=
 github.com/pulumi/pulumi/sdk/v3 v3.280.0/go.mod h1:beyB2EV9X1drl6AaJp45NzMTZ7lml5xO2O0gRFe8W8o=
+github.com/pulumi/pulumi/sdk/v3 v3.281.0 h1:8t+2bw3uvpk9aQksanfpDS38Y8EJMtarol8z3MUg9F8=
+github.com/pulumi/pulumi/sdk/v3 v3.281.0/go.mod h1:EFOJOk+eq/kCOcsYg8JGMVx4etQCJ1S3UyatCYrLOp8=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.62.1 h1:wfaOtBao7ywfZPm9j9B0Z/51BRsYR/AnS4WCN0cnKq4=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.62.1/go.mod h1:4e/zgNK/Agrz4p51JrouKOJUcy5hx2NxawhylW8+ld4=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.63.0 h1:yCqL1PStkB7SQC9ptkZMOnSXNUIl6Yij+R+q15CqItw=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.63.0/go.mod h1:T+jlgXIkIkMPPBAQRN2LWwYIuofb+d14xGSDXUVGJgM=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.64.0 h1:3aHsfiWm8wJiFObT+wBtlfToSMUU4x+m1+eTXxP9SnI=
 github.com/pulumiverse/pulumi-scaleway/sdk v1.64.0/go.mod h1:T+jlgXIkIkMPPBAQRN2LWwYIuofb+d14xGSDXUVGJgM=
+github.com/pulumiverse/pulumi-scaleway/sdk v1.65.0 h1:YKWDNXDfGewmqFzCdFNlhMtiON3DX64+4HCfCr9lxUA=
+github.com/pulumiverse/pulumi-scaleway/sdk v1.65.0/go.mod h1:+zIFLc6FQT9xRx51h2xjrDAk4NYeLoaORM1q2YiHSCg=
 github.com/pulumiverse/pulumi-time/sdk v0.1.0 h1:xfi9HKDgV+GgDxQ23oSv9KxC3DQqViGTcMrJICRgJv0=
 github.com/pulumiverse/pulumi-time/sdk v0.1.0/go.mod h1:NUa1zA74DF002WrM6iF111A6UjX9knPpXufVRvBwNyg=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=

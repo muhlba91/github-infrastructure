@@ -3,14 +3,14 @@ module github.com/muhlba91/github-infrastructure
 go 1.27.5
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261215071854-b27050a6b848
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20261219133701-6c384e109157
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.58.0
 	github.com/pulumi/pulumi-gcp/sdk/v10 v10.6.0
 	github.com/pulumi/pulumi-github/sdk/v6 v6.15.1
 	github.com/pulumi/pulumi-tailscale/sdk v0.30.0
 	github.com/pulumi/pulumi-vault/sdk/v7 v7.14.1
-	github.com/pulumi/pulumi/sdk/v3 v3.280.0
-	github.com/pulumiverse/pulumi-scaleway/sdk v1.64.0
+	github.com/pulumi/pulumi/sdk/v3 v3.281.0
+	github.com/pulumiverse/pulumi-scaleway/sdk v1.65.0
 	github.com/rs/zerolog v1.35.1
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -82,8 +82,8 @@ require (
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/pkg/term v1.1.0 // indirect
 	github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 // indirect
-	github.com/pulumi/pulumi-cloud-sdk/go v1.20261201.0 // indirect
-	github.com/pulumi/pulumi-gitlab/sdk/v10 v10.5.0 // indirect
+	github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 // indirect
+	github.com/pulumi/pulumi-gitlab/sdk/v10 v10.6.0 // indirect
 	github.com/pulumi/pulumi-random/sdk/v4 v4.21.6 // indirect
 	github.com/pulumiverse/pulumi-time/sdk v0.1.0 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
