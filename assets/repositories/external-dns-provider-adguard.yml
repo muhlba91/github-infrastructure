@@ -14,11 +14,14 @@ rulesets:
     enabled: true
     requiredChecks:
       - Dependency Review
+      - Conform
       - Lint Provider
       - Unit Tests
       - Lint Dockerfile
       - Build Provider and Container
       - actionlint
+      - gitleaks
+      - rumdl
 
 accessPermissions:
   vault:
