@@ -19,7 +19,7 @@ rulesets:
       - Containerfile Lint
       - Secret Scan
       - Go Lint
-      - Unit Tests
+      - Tests
       - Build
       - Container Build
       - Generated Code
