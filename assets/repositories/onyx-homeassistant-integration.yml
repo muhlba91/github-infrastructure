@@ -23,6 +23,8 @@ rulesets:
       - Tests
       - Mutations
       - actionlint
+      - rumdl
+      - gitleaks
 
 accessPermissions:
   vault:
