@@ -85,7 +85,7 @@ func createAuth(
 		return nil, abrErr
 	}
 
-	scErr := createSecrets(ctx, mount, jwtRole, githubRepository, vaultAddr)
+	scErr := createSecrets(ctx, repository.Name, mount, jwtRole, githubRepository, vaultAddr)
 	if scErr != nil {
 		log.Err(scErr).Msgf("[vault][auth] error creating secrets for repository: %s", repository.Name)
 		return nil, scErr
@@ -142,44 +142,46 @@ func createPolicy(ctx *pulumi.Context, repository *repository.Config) error {
 
 // createSecrets creates the necessary secrets in Vault and GitHub Actions for the given repository.
 // ctx: The Pulumi context.
+// repository: The repository name.
 // mount: The Vault mount where the auth backend is enabled.
 // jwtRole: The JWT authentication backend role in Vault.
 // githubRepository: The GitHub repository resource.
 // vaultAddr: The address of the Vault server.
 func createSecrets(
 	ctx *pulumi.Context,
+	repository string,
 	mount *vault.Mount,
 	jwtRole *jwt.AuthBackendRole,
 	githubRepository *github.Repository,
 	vaultAddr *string,
 ) error {
-	pulumi.All(mount.Path, jwtRole.RoleName).ApplyT(func(all []any) error {
-		path, _ := all[0].(string)
-		roleName, _ := all[1].(string)
-
-		value, _ := json.Marshal(map[string]string{
-			"address": *vaultAddr,
-			"role":    roleName,
-			"path":    "github",
-		})
-
-		_, vsErr := vaultSecret.Create(ctx, &vaultSecret.CreateOptions{
-			Path:  path,
-			Key:   "vault",
-			Value: pulumi.String(value),
-			PulumiOptions: []pulumi.ResourceOption{
-				pulumi.Provider(config.VaultProvider),
-				pulumi.DependsOn([]pulumi.Resource{
-					mount,
-				}),
-			},
-		})
-		if vsErr != nil {
-			log.Err(vsErr).Msgf("[vault][auth] error creating Vault secret for the role: %s", roleName)
-		}
-
-		return vsErr
+	// not read from the resources' outputs: an error inside an ApplyT on them would not fail the run
+	roleName := fmt.Sprintf("github-%s", repository)
+	value, mErr := json.Marshal(map[string]string{
+		"address": *vaultAddr,
+		"role":    roleName,
+		"path":    "github",
 	})
+	if mErr != nil {
+		log.Err(mErr).Msgf("[vault][auth] error encoding the Vault secret for the role: %s", roleName)
+		return mErr
+	}
+
+	_, vsErr := vaultSecret.Create(ctx, &vaultSecret.CreateOptions{
+		Path:  MountPath(repository),
+		Key:   "vault",
+		Value: pulumi.String(value),
+		PulumiOptions: []pulumi.ResourceOption{
+			pulumi.Provider(config.VaultProvider),
+			pulumi.DependsOn([]pulumi.Resource{
+				mount,
+			}),
+		},
+	})
+	if vsErr != nil {
+		log.Err(vsErr).Msgf("[vault][auth] error creating Vault secret for the role: %s", roleName)
+		return vsErr
+	}
 
 	actionsSecrets := []struct {
 		key   string

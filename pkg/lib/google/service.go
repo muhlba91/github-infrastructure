@@ -26,8 +26,14 @@ func EnableProjectServices(ctx *pulumi.Context,
 ) (map[string][]pulumi.Resource, error) {
 	enabledServices := make(map[string][]pulumi.Resource)
 
-	for _, project := range gcpConfig.Projects {
+	for _, project := range slices.Sorted(maps.Keys(gcpConfig.Projects)) {
 		svcsMap := make(map[string]bool)
+		// the identity pool needs the APIs also in a project which no repository references
+		if githubOIDCEnabled(gcpConfig.Projects[project]) {
+			for _, svc := range defaultServices {
+				svcsMap[svc] = true
+			}
+		}
 		for _, repoProject := range googleRepositoryProjects {
 			for _, svc := range projectServices(repoProject, project) {
 				svcsMap[svc] = true

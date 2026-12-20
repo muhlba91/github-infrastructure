@@ -2,6 +2,7 @@ package google
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
@@ -28,7 +29,10 @@ func Configure(ctx *pulumi.Context,
 	gcpConfig *googleConf.Config,
 	repositoriesConfig *repositories.Config,
 ) (map[string][]string, error) {
-	providers := createProviders(ctx, gcpConfig)
+	providers, prErr := createProviders(ctx, gcpConfig)
+	if prErr != nil {
+		return nil, prErr
+	}
 
 	googleRepositoryProjects := createGoogleRepositoryProjects(repositories, gcpConfig)
 
@@ -40,7 +44,7 @@ func Configure(ctx *pulumi.Context,
 
 	workloadIdentities, wiErr := ConfigureWorkloadIdentityPools(
 		ctx,
-		googleRepositoryProjects,
+		gcpConfig,
 		providers,
 		enabledServices,
 	)
@@ -95,51 +99,21 @@ func Configure(ctx *pulumi.Context,
 // createProviders initializes GCP providers for each project specified in the configuration.
 // ctx: Pulumi context for resource management.
 // gcpConfig: Google Cloud configuration details.
-func createProviders(ctx *pulumi.Context, gcpConfig *googleConf.Config) map[string]*gcp.Provider {
+func createProviders(ctx *pulumi.Context, gcpConfig *googleConf.Config) (map[string]*gcp.Provider, error) {
 	providers := make(map[string]*gcp.Provider)
 
-	for _, project := range gcpConfig.Projects {
-		provider, _ := gcp.NewProvider(ctx, fmt.Sprintf("gcp-provider-%s", project), &gcp.ProviderArgs{
+	for _, project := range slices.Sorted(maps.Keys(gcpConfig.Projects)) {
+		provider, err := gcp.NewProvider(ctx, fmt.Sprintf("gcp-provider-%s", project), &gcp.ProviderArgs{
 			Project: pulumi.String(project),
 		})
+		if err != nil {
+			log.Err(err).Msgf("[google][configure] error creating provider for project: %s", project)
+			return nil, err
+		}
 		providers[project] = provider
 	}
 
-	return providers
-}
-
-// filterRepositoryByAllowedProjects checks if the repository's Google project
-// is included in the list of allowed projects from the configuration.
-// repoAccessPermissionsGoogle: Google access configuration for the repository.
-// gcpConfig: Google Cloud configuration details.
-func filterRepositoryByAllowedProjects(
-	repoAccessPermissionsGoogle repoConf.GoogleAccessConfig,
-	gcpConfig *googleConf.Config,
-) bool {
-	mainProject := repoAccessPermissionsGoogle.Project
-	if mainProject == nil || !slices.Contains(gcpConfig.Projects, *mainProject) {
-		log.Error().Msgf("[google][%v] the repository references an unconfigured project", *mainProject)
-		return false
-	}
-
-	for project := range repoAccessPermissionsGoogle.LinkedProjects {
-		if !slices.Contains(gcpConfig.Projects, project) {
-			log.Error().Msgf("[google][%v] the repository references an unconfigured project", project)
-			return false
-		}
-	}
-
-	for name, account := range repoAccessPermissionsGoogle.ServiceAccounts {
-		for project := range account.Roles {
-			if !slices.Contains(gcpConfig.Projects, project) {
-				log.Error().
-					Msgf("[google][%v] the service account %s references an unconfigured project", project, name)
-				return false
-			}
-		}
-	}
-
-	return true
+	return providers, nil
 }
 
 // createGoogleRepositoryProjects constructs a map of Google repository projects
@@ -161,8 +135,7 @@ func createGoogleRepositoryProjects(
 			repoConf.GoogleAccessConfig{},
 		)
 
-		if repoAccessPermissionsGoogle.Project != nil && *repoAccessPermissionsGoogle.Project != "" &&
-			filterRepositoryByAllowedProjects(repoAccessPermissionsGoogle, gcpConfig) {
+		if repoAccessPermissionsGoogle.Project != nil && *repoAccessPermissionsGoogle.Project != "" {
 			project := defaults.GetOrDefault(repoAccessPermissionsGoogle.Project, "")
 			region := defaults.GetOrDefault(
 				repoAccessPermissionsGoogle.Region,

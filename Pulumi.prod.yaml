@@ -37,11 +37,17 @@ config:
     allowHmacKeys: true
     defaultRegion: europe-west4
     projects:
-      - root-muehlbachler
-      - tuxnet-385112
-      - muehlbachler-dns
-      - public-services-402810
-      - cv-cus-00001-428814
+      root-muehlbachler: {}
+      tuxnet-385112:
+        oidc:
+          github: true
+      muehlbachler-dns:
+        oidc:
+          github: true
+      public-services-402810:
+        oidc:
+          github: true
+      cv-cus-00001-428814: {}
   muehlbachler-github-infrastructure:repositories:
     owner: muhlba91
     subscription: none

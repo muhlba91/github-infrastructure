@@ -71,7 +71,16 @@ Non-secret configuration (regions, Google project, Scaleway organization and pro
    ```bash
    # credentials of the ci-assume session for the AWS provider
    eval "$(aws configure export-credentials --profile ci-assume --format env)"
-   fnox exec --except 'AWS_*' -- env AWS_REGION=eu-west-1 pulumi up --stack prod
+   # import the repositories with `manageLifecycle: false`, which this program does not create
+   for repository in github-infrastructure muehlbachler-core-infrastructure pulumi-shared-library; do
+     fnox exec --except 'AWS_*' -- pulumi import --stack prod github:index/repository:Repository "github-repo-muhlba91-$repository" "$repository" || break
+   done
+   ```
+
+   Then, only after all three imports succeeded, deploy. The stack has no `repositories` output yet, so `IGNORE_UNMANAGED_REPOSITORIES=true` skips the import check:
+
+   ```bash
+   fnox exec --except 'AWS_*' -- env AWS_REGION=eu-west-1 IGNORE_UNMANAGED_REPOSITORIES=true pulumi up --stack prod
    ```
 
    It also creates its own CI identities and writes the `GOOGLE_CLOUD_*` and `AWS_*` secrets into its GitHub repository.
@@ -85,9 +94,18 @@ Non-secret configuration (regions, Google project, Scaleway organization and pro
 - **Day 2 circularity:** this repository manages its own CI identity (service account, roles, workload identity binding,
   Secret Manager access, `GOOGLE_CLOUD_*` secrets). If a change breaks them, CI fails; repair it from the Mac with
   `fnox exec -- pulumi up --stack prod` (your own login, no CI needed).
-- **AWS:** the CI role only assumes the roles in `aws.account`; their rights decide what this program can do. If the role or its trust breaks, repair it from the Mac with the day 1 command above.
+
+- **AWS:** the CI role only assumes the roles in `aws.account`; their rights decide what this program can do. If the role or its trust breaks, repair it from the Mac:
+
+  ```bash
+  eval "$(aws configure export-credentials --profile ci-assume --format env)"
+  fnox exec --except 'AWS_*' -- env AWS_REGION=eu-west-1 pulumi up --stack prod
+  ```
+
 - Missing rights of the CI identity are added to `accessPermissions.google.iamPermissions` in
   `assets/repositories/github-infrastructure.yml` and applied from the Mac.
+
 - `mise.toml` sets `FNOX_PROFILE=default` in this repository, so a developer machine's `dev` fnox profile (which reads
   from Vault) is never used here.
+
 - Local overrides go into `fnox.local.toml` (gitignored).

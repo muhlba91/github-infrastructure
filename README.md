@@ -57,7 +57,7 @@ The initial bootstrap (what must exist before the first deployment, and how to s
 To successfully run, and configure the Pulumi plugins, you need to set a list of environment variables (fnox sets them, see [Secrets](#secrets)). Alternatively, refer to the used Pulumi provider's configuration documentation.
 
 - `ALLOW_REPOSITORY_DELETION`: set to `true` to allow repository deletion
-- `IGNORE_UNMANAGED_REPOSITORIES`: set to `true` to skip repositories not defined in `assets/repositories/`
+- `IGNORE_UNMANAGED_REPOSITORIES`: set to `true` to skip the import check of `manageLifecycle: false` repositories, needed for one run after importing such a repository
 - `AWS_REGION`: the AWS region to use
 - `AWS_IDENTITY_ROLE_ARN`: the ARN of this repository's AWS CI role; CI assumes it by OIDC, the `aws` lease in `fnox.toml` assumes it locally and provides `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`
 - `CLOUDSDK_COMPUTE_REGION`: the Google Cloud (GCP) region
@@ -112,8 +112,15 @@ Google Cloud configuration is based on each allowed project.
 google:
   allowHmacKeys: allows creating HMAC Google Cloud Storage keys
   defaultRegion: the default region for every project
-  projects: a list containing all allowed project identifiers
+  projects: a map containing all allowed project identifiers
+    <PROJECT_ID>: the configuration of the project, {} for none
+      oidc: optional, the Workload Identity Pools of the project
+        github: create the pool and provider for GitHub Actions, required for the default project of a repository (optional, default: false)
 ```
+
+> [!WARNING]
+> Disabling `oidc.github` or removing the project deletes the project's pool and provider, and everything which authenticates through them fails.
+> Check the pool's users first.
 
 ### Repositories
 
@@ -141,7 +148,11 @@ scaleway:
 
 Vault connection configuration. The token will be retrieved from the corresponding stack's output.
 
-Attention: Vault will only be used if a connection configuration can be created.
+With `enabled: true` the run fails if the core infrastructure stack has no root token.
+
+> [!WARNING]
+> `enabled: false` deletes the Vault mounts, including every secret in them, and the CI roles.
+> Keep `enabled: true` unless they are meant to be deleted.
 
 ```yaml
 vault:
@@ -151,7 +162,7 @@ vault:
 
 #### Repository YAML
 
-Repositories are defined in YAML format. For each repository to create a YAML file must be created in [assets/repositories/](assets/repositories/).
+Repositories are defined in YAML format. For each repository to create a YAML file must be created in [assets/repositories/](assets/repositories/). The run fails on unknown keys, keys without a value, a second YAML document and a missing `name`.
 
 The format is described in the [template](assets/templates/repository.yml).
 

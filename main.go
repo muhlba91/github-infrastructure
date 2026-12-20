@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"maps"
 	"slices"
 
@@ -20,7 +19,10 @@ import (
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 	"github.com/muhlba91/github-infrastructure/pkg/lib/tailscale"
 	"github.com/muhlba91/github-infrastructure/pkg/lib/vault"
+	awsConf "github.com/muhlba91/github-infrastructure/pkg/model/config/aws"
+	googleConf "github.com/muhlba91/github-infrastructure/pkg/model/config/google"
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
+	scalewayConf "github.com/muhlba91/github-infrastructure/pkg/model/config/scaleway"
 )
 
 // main is the entry point of the Pulumi program.
@@ -31,9 +33,9 @@ func main() {
 			return err
 		}
 
-		// validated and looked up here to fail before any repository or AWS resource is registered
-		if vErr := aws.ValidateIdentityProviders(repos, awsConfig); vErr != nil {
-			log.Err(vErr).Msg("[aws][identity-provider] error validating the oidc configuration")
+		// validated and looked up here to fail before any repository or cloud resource is registered
+		if vErr := validateReferences(repos, awsConfig, gcpConfig, scalewayConfig); vErr != nil {
+			log.Err(vErr).Msg("[config] error validating the account and project references")
 			return vErr
 		}
 		owner, uErr := github.GetUser(ctx, &github.GetUserArgs{Username: *repositoriesConfig.Owner})
@@ -48,35 +50,31 @@ func main() {
 			return ghErr
 		}
 
+		// errors are returned from every ApplyT to fail the run: skipped resources would be deleted
+
 		// vault stores
 		vaultStores := vault.ConfigureStores(ctx, repos, githubRepositories, repositoriesConfig, vaultConfig)
-		vaultStores.ApplyT(requireVaultStores)
 
 		// gitlab access
-		gitlabs := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) []string {
-			gl, _ := gitlab.Configure(ctx, repos, secrets.ConfigureStores(repos, githubRepositories, mounts))
-			return gl
+		gitlabs := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) ([]string, error) {
+			return gitlab.Configure(ctx, repos, secrets.ConfigureStores(repos, githubRepositories, mounts))
 		})
 
 		// tailscale access
-		tailscales := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) []*string {
-			ts, _ := tailscale.Configure(ctx, repos, secrets.ConfigureStores(repos, githubRepositories, mounts))
-			return ts
+		tailscales := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) ([]*string, error) {
+			return tailscale.Configure(ctx, repos, secrets.ConfigureStores(repos, githubRepositories, mounts))
 		})
 
 		// google cloud
-		googleAllowedProjects := gcpConfig.Projects
-		slices.Sort(googleAllowedProjects)
-		googleProjects := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) map[string][]string {
+		googleAllowedProjects := slices.Sorted(maps.Keys(gcpConfig.Projects))
+		googleProjects := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) (map[string][]string, error) {
 			stores := secrets.ConfigureStores(repos, githubRepositories, mounts)
-			projects, _ := google.Configure(ctx, repos, stores, gcpConfig, repositoriesConfig)
-			return projects
+			return google.Configure(ctx, repos, stores, gcpConfig, repositoriesConfig)
 		})
 
 		// aws accounts
 		awsAllowedAccounts := slices.Collect(maps.Keys(awsConfig.Account))
 		slices.Sort(awsAllowedAccounts)
-		// an error must fail the run: skipped resources would be deleted
 		awsAccounts := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) (map[string][]string, error) {
 			stores := secrets.ConfigureStores(repos, githubRepositories, mounts)
 			return aws.Configure(ctx, repos, stores, awsConfig, repositoriesConfig, githubRepositories, owner.Id)
@@ -85,11 +83,12 @@ func main() {
 		// scaleway projects
 		scalewayAllowedProjects := slices.Collect(maps.Keys(scalewayConfig.Projects))
 		slices.Sort(scalewayAllowedProjects)
-		scalewayProjects := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) map[string][]string {
-			stores := secrets.ConfigureStores(repos, githubRepositories, mounts)
-			projects, _ := scaleway.Configure(ctx, repos, stores, scalewayConfig)
-			return projects
-		})
+		scalewayProjects := vaultStores.ApplyT(
+			func(mounts map[string]*vaultProvider.Mount) (map[string][]string, error) {
+				stores := secrets.ConfigureStores(repos, githubRepositories, mounts)
+				return scaleway.Configure(ctx, repos, stores, scalewayConfig)
+			},
+		)
 
 		// outputs
 		ctx.Export("gitlab", pulumi.ToMap(map[string]any{
@@ -117,25 +116,41 @@ func main() {
 				return slices.Collect(maps.Keys(stores))
 			}),
 		}))
-		exportRepositories(ctx, repos)
+		exportRepositories(ctx, repos, githubRepositories)
 
 		return nil
 	})
 }
 
-// requireVaultStores fails if the Vault stores were not configured.
-// stores: The configured Vault stores.
-func requireVaultStores(stores any) error {
-	if stores == nil {
-		return errors.New("failed to configure vault stores")
+// validateReferences fails if a repository references an account or project which is not configured for its access.
+// repos: A slice of repository configurations.
+// awsConfig: AWS configuration details.
+// gcpConfig: Google Cloud configuration details.
+// scalewayConfig: Scaleway configuration details.
+func validateReferences(
+	repos []*repository.Config,
+	awsConfig *awsConf.Config,
+	gcpConfig *googleConf.Config,
+	scalewayConfig *scalewayConf.Config,
+) error {
+	if err := aws.ValidateIdentityProviders(repos, awsConfig); err != nil {
+		return err
 	}
-	return nil
+	if gErr := google.ValidateProjects(repos, gcpConfig); gErr != nil {
+		return gErr
+	}
+	return scaleway.ValidateProjects(repos, scalewayConfig)
 }
 
 // exportRepositories exports a summary of the configured repositories and their access permissions.
 // ctx: The Pulumi context used for exporting outputs.
 // repos: A slice of repository configurations to be summarized.
-func exportRepositories(ctx *pulumi.Context, repos []*repository.Config) {
+// githubRepositories: A map of GitHub repository resources keyed by repository name.
+func exportRepositories(
+	ctx *pulumi.Context,
+	repos []*repository.Config,
+	githubRepositories map[string]*github.Repository,
+) {
 	repositories := make(map[string]map[string]any)
 	for _, repo := range repos {
 		repositories[repo.Name] = make(map[string]any)
@@ -162,5 +177,12 @@ func exportRepositories(ctx *pulumi.Context, repos []*repository.Config) {
 			defaults.GetOrDefault(repo.AccessPermissions.Tailscale, false)
 	}
 
-	ctx.Export("repositories", pulumi.ToMapMap(repositories))
+	// depends on the repositories: the import check reads this output, which must not list a repository that failed
+	names := make([]any, 0, len(githubRepositories))
+	for _, name := range slices.Sorted(maps.Keys(githubRepositories)) {
+		names = append(names, githubRepositories[name].Name)
+	}
+	ctx.Export("repositories", pulumi.All(names...).ApplyT(func([]any) map[string]map[string]any {
+		return repositories
+	}))
 }

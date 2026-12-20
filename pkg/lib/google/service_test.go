@@ -83,12 +83,18 @@ func TestDefaultServicesContainSecretManager(t *testing.T) {
 func TestEnableProjectServices(t *testing.T) {
 	mocks := &serviceMocks{}
 	gcpConfig := &googleConf.Config{
-		Projects: []string{"main-project", "linked-default", "linked-full", "unrelated"},
+		Projects: map[string]*googleConf.Project{
+			"main-project":   nil,
+			"linked-default": nil,
+			"linked-full":    nil,
+			"unrelated":      nil,
+			"pool-only":      {OIDC: &googleConf.OIDC{GitHub: new(true)}},
+		},
 	}
 
 	err := pulumi.RunErr(func(ctx *pulumi.Context) error {
 		providers := map[string]*gcp.Provider{}
-		for _, project := range gcpConfig.Projects {
+		for project := range gcpConfig.Projects {
 			provider, pErr := gcp.NewProvider(ctx, "provider-"+project, &gcp.ProviderArgs{})
 			if pErr != nil {
 				return pErr
@@ -114,6 +120,7 @@ func TestEnableProjectServices(t *testing.T) {
 		"main-project/" + google.SecretManagerService,
 		"linked-full/dns.googleapis.com",
 		"linked-default/" + google.SecretManagerService,
+		"pool-only/" + google.SecretManagerService,
 	} {
 		if !slices.Contains(mocks.services, want) {
 			t.Errorf("service %s not enabled", want)
@@ -127,9 +134,9 @@ func TestEnableProjectServices(t *testing.T) {
 			t.Errorf("unrelated project got service %s", svc)
 		}
 	}
-	// main-project and linked-full: the defaults and dns.googleapis.com; linked-default: the defaults
+	// main-project and linked-full: the defaults and dns.googleapis.com; linked-default and pool-only: the defaults
 	defaults := len(google.DefaultServices())
-	if got, want := len(mocks.services), 2*(defaults+1)+defaults; got != want {
+	if got, want := len(mocks.services), 2*(defaults+1)+2*defaults; got != want {
 		t.Errorf("got %d services, want %d", got, want)
 	}
 }

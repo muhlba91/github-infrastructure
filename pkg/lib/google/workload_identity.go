@@ -3,6 +3,7 @@ package google
 import (
 	"fmt"
 	"maps"
+	"slices"
 	"strings"
 
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/random"
@@ -11,38 +12,39 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
 
+	googleConf "github.com/muhlba91/github-infrastructure/pkg/model/config/google"
 	"github.com/muhlba91/github-infrastructure/pkg/model/google"
 )
 
-// ConfigureWorkloadIdentityPools sets up Workload Identity Pools for the given Google Cloud projects.
+// ConfigureWorkloadIdentityPools sets up Workload Identity Pools for the projects which enable them.
 // ctx: Pulumi context for resource management.
-// googleRepositoryProjects: Map of repository projects with their configurations.
+// gcpConfig: Google Cloud configuration details.
 // providers: Map of GCP providers configured for specific projects.
 // enabledServices: Map of enabled services for each project.
 func ConfigureWorkloadIdentityPools(ctx *pulumi.Context,
-	googleRepositoryProjects map[string]*google.RepositoryProject,
+	gcpConfig *googleConf.Config,
 	providers map[string]*gcp.Provider,
 	enabledServices map[string][]pulumi.Resource,
 ) (map[string]*google.WorkloadIdentityPool, error) {
 	workloadIdentities := make(map[string]*google.WorkloadIdentityPool)
 
-	uniqueProjects := make(map[string]bool)
-	for _, repositoryProject := range googleRepositoryProjects {
-		uniqueProjects[*repositoryProject.Name] = true
-	}
-	for repositoryProject := range maps.Keys(uniqueProjects) {
+	for _, project := range slices.Sorted(maps.Keys(gcpConfig.Projects)) {
+		if !githubOIDCEnabled(gcpConfig.Projects[project]) {
+			continue
+		}
+
 		oidc, oErr := createProjectGitHubOidc(
 			ctx,
-			repositoryProject,
-			providers[repositoryProject],
-			enabledServices[repositoryProject],
+			project,
+			providers[project],
+			enabledServices[project],
 		)
 		if oErr != nil {
 			log.Err(oErr).
-				Msgf("[google][workload-identity] error creating Workload Identity Pool for project: %s", repositoryProject)
+				Msgf("[google][workload-identity] error creating Workload Identity Pool for project: %s", project)
 			return nil, oErr
 		}
-		workloadIdentities[repositoryProject] = oidc
+		workloadIdentities[project] = oidc
 	}
 
 	return workloadIdentities, nil

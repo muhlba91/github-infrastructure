@@ -2,6 +2,8 @@ package scaleway
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/secrets"
 
@@ -25,7 +27,10 @@ func Configure(ctx *pulumi.Context,
 	stores map[string]*secrets.Store,
 	scalewayConfig *scalewayConf.Config,
 ) (map[string][]string, error) {
-	providers := createProviders(ctx, scalewayConfig)
+	providers, prErr := createProviders(ctx, scalewayConfig)
+	if prErr != nil {
+		return nil, prErr
+	}
 
 	googleRepositoryProjects := createScalewayRepositoryProjects(repositories, scalewayConfig)
 
@@ -62,50 +67,25 @@ func Configure(ctx *pulumi.Context,
 	return projects, nil
 }
 
-// createProviders initializes GCP providers for each project specified in the configuration.
+// createProviders initializes Scaleway providers for each project specified in the configuration.
 // ctx: Pulumi context for resource management.
 // scalewayConfig: Scaleway configuration details.
-func createProviders(ctx *pulumi.Context, scalewayConfig *scalewayConf.Config) map[string]*scw.Provider {
+func createProviders(ctx *pulumi.Context, scalewayConfig *scalewayConf.Config) (map[string]*scw.Provider, error) {
 	providers := make(map[string]*scw.Provider)
 
-	for project, pid := range scalewayConfig.Projects {
-		provider, _ := scw.NewProvider(ctx, fmt.Sprintf("scaleway-provider-%s", project), &scw.ProviderArgs{
+	for _, project := range slices.Sorted(maps.Keys(scalewayConfig.Projects)) {
+		provider, err := scw.NewProvider(ctx, fmt.Sprintf("scaleway-provider-%s", project), &scw.ProviderArgs{
 			OrganizationId: pulumi.String(*scalewayConfig.OrganizationID),
-			ProjectId:      pulumi.String(*pid),
+			ProjectId:      pulumi.String(*scalewayConfig.Projects[project]),
 		})
+		if err != nil {
+			log.Err(err).Msgf("[scaleway][configure] error creating provider for project: %s", project)
+			return nil, err
+		}
 		providers[project] = provider
 	}
 
-	return providers
-}
-
-// filterRepositoryByAllowedProjects checks if the repository's Scaleway project
-// is included in the list of allowed projects from the configuration.
-// repoAccessPermissionsScaleway: Scaleway access configuration for the repository.
-// scalewayConfig: Scaleway configuration details.
-func filterRepositoryByAllowedProjects(
-	repoAccessPermissionsScaleway repoConf.ScalewayAccessConfig,
-	scalewayConfig *scalewayConf.Config,
-) bool {
-	mainProject := repoAccessPermissionsScaleway.Project
-	if mainProject == nil || scalewayConfig.Projects[*mainProject] == nil {
-		log.Error().Msgf("[scaleway][%v] the repository references an unconfigured project", *mainProject)
-		return false
-	}
-
-	linkedProjects := repoAccessPermissionsScaleway.LinkedProjects
-	if linkedProjects == nil {
-		return true
-	}
-
-	for project := range linkedProjects {
-		if scalewayConfig.Projects[project] == nil {
-			log.Error().Msgf("[scaleway][%v] the repository references an unconfigured project", project)
-			return false
-		}
-	}
-
-	return true
+	return providers, nil
 }
 
 // createScalewayRepositoryProjects constructs a map of Scaleway repository projects
@@ -127,8 +107,7 @@ func createScalewayRepositoryProjects(
 			repoConf.ScalewayAccessConfig{},
 		)
 
-		if repoAccessPermissionsScaleway.Project != nil && *repoAccessPermissionsScaleway.Project != "" &&
-			filterRepositoryByAllowedProjects(repoAccessPermissionsScaleway, scalewayConfig) {
+		if repoAccessPermissionsScaleway.Project != nil && *repoAccessPermissionsScaleway.Project != "" {
 			project := defaults.GetOrDefault(repoAccessPermissionsScaleway.Project, "")
 			region := defaults.GetOrDefault(
 				repoAccessPermissionsScaleway.Region,

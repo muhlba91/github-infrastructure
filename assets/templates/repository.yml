@@ -85,10 +85,10 @@ accessPermissions:
   tailscale: true # sets the Tailscale OAuth secrets
   google:
     region: europe-west4 # if not set, google.defaultRegion is used
-    project: "" # the default project
+    project: "" # the default project, required; its google.projects.<PROJECT_ID>.oidc.github must be true
     hmacKey: false # create Cloud Storage HMAC keys in the default project
     secretManager: false # grants the CI service account access to the secrets named '<repository>--<NAME>' in the default project's Secret Manager (the API is enabled in all projects by default)
-    linkedProjects: # a map of linked project ids with the access configuration
+    linkedProjects: # a map of linked project ids (google.projects) with the access configuration
       project-id:
         accessLevel: default # 'default' OR 'full'; full uses 'iamPermissions' to set
         iamPermissions: [] # list of additional permissions for the service account
@@ -110,8 +110,8 @@ accessPermissions:
     organizationId: "" # if not set, scaleway.organizationId is used
     region: fr-par # if not set, scaleway.defaultRegion is used
     zone: fr-par-1 # if not set, scaleway.defaultZone is used
-    project: "" # the default project name
-    linkedProjects: # a map of linked project ids with the access configuration
+    project: "" # the default project name, required; a key of scaleway.projects
+    linkedProjects: # a map of linked project names (keys of scaleway.projects) with the access configuration
       project-name:
         accessLevel: default # 'default' OR 'full'; full uses 'iamPermissions' to set
         iamPermissions: [] # list of additional permissions for the application

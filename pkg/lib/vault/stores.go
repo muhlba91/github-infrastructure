@@ -34,9 +34,9 @@ func ConfigureStores(
 	repositoriesConfig *repositories.Config,
 	vaultConfig *vaultConf.Config,
 ) pulumi.Output {
-	return config.HasVaultConnection.ApplyT(func(hasVaultConn bool) map[string]*vault.Mount {
+	return config.HasVaultConnection.ApplyT(func(hasVaultConn bool) (map[string]*vault.Mount, error) {
 		if !hasVaultConn {
-			return map[string]*vault.Mount{}
+			return map[string]*vault.Mount{}, nil
 		}
 
 		repos, additionalMounts := filterRepositories(repositories)
@@ -52,7 +52,7 @@ func ConfigureStores(
 			})
 			if addErr != nil {
 				log.Err(addErr).Msgf("[vault][store] error creating vault store for additional mount: %s", path)
-				return nil
+				return nil, addErr
 			}
 			repositoryMounts[AdditionalMountKey(path)] = additionalMount
 		}
@@ -69,7 +69,7 @@ func ConfigureStores(
 			})
 			if stErr != nil {
 				log.Err(stErr).Msgf("[vault][store] error creating vault store for repository: %s", repository.Name)
-				return nil
+				return nil, stErr
 			}
 
 			_, err := createAuth(
@@ -82,13 +82,13 @@ func ConfigureStores(
 			)
 			if err != nil {
 				log.Err(err).Msgf("[vault][store] error creating vault authentication")
-				return nil
+				return nil, err
 			}
 
 			repositoryMounts[repository.Name] = mount
 		}
 
-		return repositoryMounts
+		return repositoryMounts, nil
 	})
 }
 

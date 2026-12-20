@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -48,11 +49,16 @@ func LoadConfig(
 	ctx *pulumi.Context,
 ) (*repositories.Config, *aws.Config, *google.Config, *scaleway.Config, *vaultConf.Config, []*repository.Config, error) {
 	Environment = ctx.Stack()
-	Stack, _ = pulumi.NewStackReference(
+	stack, srErr := pulumi.NewStackReference(
 		ctx,
 		fmt.Sprintf("%s/%s/%s", ctx.Organization(), ctx.Project(), Environment),
 		nil,
 	)
+	if srErr != nil {
+		log.Err(srErr).Msg("[config] error referencing the own stack")
+		return nil, nil, nil, nil, nil, nil, srErr
+	}
+	Stack = stack
 
 	cfg := config.New(ctx, "")
 
@@ -87,20 +93,32 @@ func LoadConfig(
 		return nil, nil, nil, nil, nil, nil, sErr
 	}
 	cStackVault := coreStack.GetOutput(pulumi.String("vault"))
-	HasVaultConnection = cStackVault.ApplyT(func(vaultConn any) bool { //nolint:errcheck // no error possible
-		vKeys, _ := vaultConn.(map[string]any)["keys"].(map[string]any)
+	HasVaultConnection = cStackVault.ApplyT(func(vaultConn any) (bool, error) { //nolint:errcheck // always a BoolOutput
+		conn, _ := vaultConn.(map[string]any)
+		vKeys, _ := conn["keys"].(map[string]any)
 		vToken, _ := vKeys["rootToken"].(string)
+		// continuing without a connection would delete all Vault resources
+		if *vaultConfig.Enabled && vToken == "" {
+			tErr := errors.New("vault is enabled, but the core infrastructure stack has no root token")
+			log.Err(tErr).Msg("[config] error configuring the vault connection")
+			return false, tErr
+		}
 		VaultConnectionConfig = &vaultData.Config{
 			Address: vaultConfig.Address,
 			Token:   &vToken,
 		}
 
-		VaultProvider, _ = vault.NewProvider(ctx, "vault", &vault.ProviderArgs{
+		provider, pErr := vault.NewProvider(ctx, "vault", &vault.ProviderArgs{
 			Address: pulumi.ToSecret(pulumi.StringPtr(*VaultConnectionConfig.Address)).(pulumi.StringPtrOutput),
 			Token:   pulumi.ToSecret(pulumi.StringPtr(*VaultConnectionConfig.Token)).(pulumi.StringPtrOutput),
 		})
+		if pErr != nil {
+			log.Err(pErr).Msg("[config] error creating the vault provider")
+			return false, pErr
+		}
+		VaultProvider = provider
 
-		return *vaultConfig.Enabled && VaultConnectionConfig.Token != nil && *VaultConnectionConfig.Token != ""
+		return *vaultConfig.Enabled, nil
 	}).(pulumi.BoolOutput)
 
 	repos, rErr := util.ParseRepositoriesFromFiles("./assets/repositories")

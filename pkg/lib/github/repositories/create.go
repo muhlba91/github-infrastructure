@@ -56,24 +56,14 @@ func create(
 	owner := repositoriesConfig.Owner
 	resourceName := fmt.Sprintf("%s-%s", *owner, repository.Name)
 
+	var name pulumi.StringInput = pulumi.String(repository.Name)
 	if !manageLifecycle && !config.IgnoreUnmanagedRepositories {
-		config.Stack.GetOutput(pulumi.String("repositories")).ApplyT(func(repos any) error {
-			repoMap, _ := repos.(map[string]any)
-			if _, exists := repoMap[repository.Name]; !exists {
-				return fmt.Errorf(
-					"[ERROR] repository '%s' is not imported yet! Please import it using the following command and re-run Pulumi with IGNORE_UNMANAGED_REPOSITORIES=\"true\": pulumi import github:index/repository:Repository %s %s",
-					repository.Name,
-					resourceName,
-					repository.Name,
-				)
-			}
-			return nil
-		})
+		name = importedName(repository.Name, resourceName)
 	}
 
 	defVis := defaultVisibility
 	repo, err := libRepo.Create(ctx, resourceName, &libRepo.CreateOptions{
-		Name:                    pulumi.String(repository.Name),
+		Name:                    name,
 		Description:             pulumi.String(repository.Description),
 		EnableDiscussions:       pulumi.BoolPtr(defaults.GetOrDefault(repository.EnableDiscussions, false)),
 		EnableWiki:              pulumi.BoolPtr(defaults.GetOrDefault(repository.EnableWiki, false)),
@@ -101,4 +91,26 @@ func create(
 	}
 
 	return repo, nil
+}
+
+// importedName returns the repository's name and fails the run if the repository is not imported yet. It is a resource
+// input because an error in an output which nothing consumes does not fail the run.
+// repository: The repository name.
+// resourceName: The name passed to the library which creates the repository.
+func importedName(repository string, resourceName string) pulumi.StringOutput {
+	name, _ := config.Stack.GetOutput(pulumi.String("repositories")).ApplyT(func(repos any) (string, error) {
+		repoMap, _ := repos.(map[string]any)
+		if _, exists := repoMap[repository]; !exists {
+			iErr := fmt.Errorf(
+				"repository %q is not imported yet, import it and re-run with IGNORE_UNMANAGED_REPOSITORIES=\"true\": pulumi import github:index/repository:Repository github-repo-%s %s",
+				repository,
+				resourceName,
+				repository,
+			)
+			log.Err(iErr).Msgf("[github][repository] error checking the import of repository: %s", repository)
+			return "", iErr
+		}
+		return repository, nil
+	}).(pulumi.StringOutput)
+	return name
 }
