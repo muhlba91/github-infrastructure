@@ -8,6 +8,9 @@ config:
           secure: v1:OHYu2CfUk6wxEC8n:tof5fZpu8E+nZAlkSbnZooaOt3eZ4kQil5WkK/CvBwQMgJjvQl2Y4dptlY4nInCDgFfBMQ==
         roleArn:
           secure: v1:wJQCkPk0A1BtKr0d:ipsSUzTedVOAF7mdtzufQuWPIxsdV05bIp4DqBxoqYSf7hWoxwynxCxuEc/kcZhyRWzvd9OBvI1FaCjNDluG
+        oidc:
+          github: true
+          gitlab: true
       "126125163971":
         externalId:
           secure: v1:rTkciqdLP0CSOvqv:e3ZyMa/zoUVabCjP6CmNyAKjybldoKEBMGTEb3OLJav1lq080DF4KkTpimvBLA7rfo/nSQ==
@@ -18,11 +21,15 @@ config:
           secure: v1:f8uR/PrzzcIKesQa:LYUVUPbQQusg6tDp3FyFFBcMfUjIQCJKM9wo1JgB8iHC4suGoWuyq5ljGEjtPpuBnOMAnQ==
         roleArn:
           secure: v1:Z/tu+qnD29PpZ9J8:iGYkF1U6rr7yLCRzsebpa0gOpJbX+dVxZG/jVa0/lzGN7m6qWeOqoYgdvdusza/lx9oS3uFPm8jblspEmyT5
+        oidc:
+          github: true
       "454228071914":
         externalId:
           secure: v1:y1ar+gutIfbwAePT:ZDf47zxQKVd3AoAUanxOyrjujNMbMAM4dgTNKNjR1HBv3vsjm1KUBV/Gl3pfTMQ1bh9EFA==
         roleArn:
           secure: v1:TppRHLMrB2OmDhj6:ZJZYcUedIZknmQLgxSMHSy5w01rVHLekFSHM4bRzUdqr7JeDlFjaB7ncrChcsu2n1BFFRaZ9UPdWqHv1m3o0
+        oidc:
+          github: true
     defaultRegion: eu-west-1
     sso:
       organizationId: o-syahvlxift

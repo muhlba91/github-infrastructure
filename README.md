@@ -92,10 +92,17 @@ aws:
     <ACCOUNT_ID>:
       roleArn: the IAM role ARN to assume with correct permissions
       externalId: the the ExternalID property to assume the role
+      oidc: optional, the IAM OpenID Connect providers of the account
+        github: create the GitHub Actions identity provider, required if a repository references the account (optional, default: false)
+        gitlab: create the GitLab CI identity provider, required for GitLab CI jobs which assume a role in the account (optional, default: false)
   sso: optional, the IAM Identity Center permission set the CI roles trust for local runs
     organizationId: the ID of the AWS Organization (required for the trust to be created)
     permissionSetName: the name of the permission set, defaults to ci-assume
 ```
+
+> [!WARNING]
+> Disabling an `oidc` flag deletes the provider and breaks every role which trusts it, including roles of other repositories.
+> Check the account's role trust policies first.
 
 ### Google Cloud
 

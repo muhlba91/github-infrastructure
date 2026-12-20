@@ -21,9 +21,15 @@ const (
 // IAM Identity Center permission set (local runs). Without an organization ID the permission set is not trusted.
 // identityProviderArn: ARN of the AWS IAM Identity Provider for GitHub OIDC.
 // owner: Owner of the GitHub repository.
+// ownerID: Numeric ID of the owner.
 // repository: Name of the GitHub repository.
+// repositoryID: Numeric ID of the repository.
 // sso: The IAM Identity Center configuration, nil if the permission set must not be trusted.
-func trustPolicy(identityProviderArn, owner, repository string, sso *awsConf.SSO) map[string]any {
+func trustPolicy(
+	identityProviderArn, owner, ownerID, repository string,
+	repositoryID int,
+	sso *awsConf.SSO,
+) map[string]any {
 	//nolint:gosec // false positive, this is not a hardcoded secret but a condition for the OIDC token
 	statements := []map[string]any{
 		{
@@ -37,7 +43,11 @@ func trustPolicy(identityProviderArn, owner, repository string, sso *awsConf.SSO
 					"token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
 				},
 				"StringLike": map[string]any{
-					"token.actions.githubusercontent.com:sub": fmt.Sprintf("repo:%s/%s:*", owner, repository),
+					// repositories created or renamed after 2026-07-15 send the IDs, older ones the names only
+					"token.actions.githubusercontent.com:sub": []string{
+						fmt.Sprintf("repo:%s/%s:*", owner, repository),
+						fmt.Sprintf("repo:%s@%s/%s@%d:*", owner, ownerID, repository, repositoryID),
+					},
 				},
 			},
 		},

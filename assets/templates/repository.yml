@@ -104,7 +104,7 @@ accessPermissions:
           mount: "" # the KV mount the key is stored in (default: the repository's mount); key 'gcp-<account-id>', field 'credentials' (the key file's JSON)
   aws:
     region: eu-west-1 # if not set, aws.defaultRegion is used
-    account: 0 # the default account id
+    account: 0 # the account id, required; its aws.account.<ACCOUNT_ID>.oidc.github must be true
     iamPermissions: [] # list of additional permission for the service account; pkg/lib/aws/defaults/defaultPermissions are the default permissions
   scaleway:
     organizationId: "" # if not set, scaleway.organizationId is used

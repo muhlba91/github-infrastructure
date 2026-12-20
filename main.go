@@ -6,8 +6,10 @@ import (
 	"slices"
 
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	vaultProvider "github.com/pulumi/pulumi-vault/sdk/v7/go/vault"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/rs/zerolog/log"
 
 	"github.com/muhlba91/github-infrastructure/pkg/lib/aws"
 	"github.com/muhlba91/github-infrastructure/pkg/lib/config"
@@ -29,6 +31,17 @@ func main() {
 			return err
 		}
 
+		// validated and looked up here to fail before any repository or AWS resource is registered
+		if vErr := aws.ValidateIdentityProviders(repos, awsConfig); vErr != nil {
+			log.Err(vErr).Msg("[aws][identity-provider] error validating the oidc configuration")
+			return vErr
+		}
+		owner, uErr := github.GetUser(ctx, &github.GetUserArgs{Username: *repositoriesConfig.Owner})
+		if uErr != nil {
+			log.Err(uErr).Msgf("[aws][configure] error looking up the repository owner: %s", *repositoriesConfig.Owner)
+			return uErr
+		}
+
 		// repositories
 		githubRepositories, ghErr := ghRepos.Create(ctx, repos, repositoriesConfig)
 		if ghErr != nil {
@@ -37,12 +50,7 @@ func main() {
 
 		// vault stores
 		vaultStores := vault.ConfigureStores(ctx, repos, githubRepositories, repositoriesConfig, vaultConfig)
-		vaultStores.ApplyT(func(stores any) error {
-			if stores == nil {
-				return errors.New("failed to configure vault stores")
-			}
-			return nil
-		})
+		vaultStores.ApplyT(requireVaultStores)
 
 		// gitlab access
 		gitlabs := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) []string {
@@ -68,10 +76,10 @@ func main() {
 		// aws accounts
 		awsAllowedAccounts := slices.Collect(maps.Keys(awsConfig.Account))
 		slices.Sort(awsAllowedAccounts)
-		awsAccounts := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) map[string][]string {
+		// an error must fail the run: skipped resources would be deleted
+		awsAccounts := vaultStores.ApplyT(func(mounts map[string]*vaultProvider.Mount) (map[string][]string, error) {
 			stores := secrets.ConfigureStores(repos, githubRepositories, mounts)
-			accounts, _ := aws.Configure(ctx, repos, stores, awsConfig, repositoriesConfig)
-			return accounts
+			return aws.Configure(ctx, repos, stores, awsConfig, repositoriesConfig, githubRepositories, owner.Id)
 		})
 
 		// scaleway projects
@@ -113,6 +121,15 @@ func main() {
 
 		return nil
 	})
+}
+
+// requireVaultStores fails if the Vault stores were not configured.
+// stores: The configured Vault stores.
+func requireVaultStores(stores any) error {
+	if stores == nil {
+		return errors.New("failed to configure vault stores")
+	}
+	return nil
 }
 
 // exportRepositories exports a summary of the configured repositories and their access permissions.

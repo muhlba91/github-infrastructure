@@ -24,4 +24,14 @@ type Account struct {
 	ExternalID *string `yaml:"externalId,omitempty"`
 	// RoleARN is the ARN of the role to assume in the target account.
 	RoleARN *string `yaml:"roleArn,omitempty"`
+	// OIDC selects the IAM OpenID Connect Providers of the account, none if unset.
+	OIDC *OIDC `yaml:"oidc,omitempty"`
+}
+
+// OIDC defines which IAM OpenID Connect Providers an account has.
+type OIDC struct {
+	// GitHub creates the provider for GitHub Actions, defaults to false.
+	GitHub *bool `yaml:"github,omitempty"`
+	// GitLab creates the provider for GitLab CI, defaults to false.
+	GitLab *bool `yaml:"gitlab,omitempty"`
 }

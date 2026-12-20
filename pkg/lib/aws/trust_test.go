@@ -29,7 +29,7 @@ func TestTrustPolicy_GitHubOnly(t *testing.T) {
 	}
 	for name, sso := range tests {
 		t.Run(name, func(t *testing.T) {
-			result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "repo", sso))
+			result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "1", "repo", 2, sso))
 			if len(result) != 1 {
 				t.Fatalf("got %d statements, want 1", len(result))
 			}
@@ -45,13 +45,15 @@ func TestTrustPolicy_GitHubOnly(t *testing.T) {
 }
 
 func TestTrustPolicy_GitHubSubject(t *testing.T) {
-	result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "repo", nil))
+	result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "1", "repo", 2, nil))
 
 	condition, ok := result[0]["Condition"].(map[string]any)
 	if !ok {
 		t.Fatalf("Condition has the type %T, want map[string]any", result[0]["Condition"])
 	}
-	want := map[string]any{"token.actions.githubusercontent.com:sub": "repo:owner/repo:*"}
+	want := map[string]any{
+		"token.actions.githubusercontent.com:sub": []string{"repo:owner/repo:*", "repo:owner@1/repo@2:*"},
+	}
 	if !reflect.DeepEqual(condition["StringLike"], want) {
 		t.Errorf("StringLike = %v, want %v", condition["StringLike"], want)
 	}
@@ -59,7 +61,10 @@ func TestTrustPolicy_GitHubSubject(t *testing.T) {
 
 func TestTrustPolicy_SSODefaultPermissionSet(t *testing.T) {
 	orgID := testOrgID
-	result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "repo", &awsConf.SSO{OrganizationID: &orgID}))
+	result := statements(
+		t,
+		aws.TrustPolicy(testProviderArn, "owner", "1", "repo", 2, &awsConf.SSO{OrganizationID: &orgID}),
+	)
 
 	if len(result) != 2 {
 		t.Fatalf("got %d statements, want 2", len(result))
@@ -89,7 +94,7 @@ func TestTrustPolicy_SSOCustomPermissionSet(t *testing.T) {
 	orgID := testOrgID
 	name := "custom-set"
 	sso := &awsConf.SSO{OrganizationID: &orgID, PermissionSetName: &name}
-	result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "repo", sso))
+	result := statements(t, aws.TrustPolicy(testProviderArn, "owner", "1", "repo", 2, sso))
 
 	condition, ok := result[1]["Condition"].(map[string]any)
 	if !ok {

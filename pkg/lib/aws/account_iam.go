@@ -24,13 +24,17 @@ import (
 // ctx: Pulumi context for resource management.
 // account: The repository account configuration.
 // identityProviderArn: ARN of the AWS IAM Identity Provider for GitHub OIDC.
+// ownerID: Numeric ID of the repository owner.
+// repositoryID: Numeric ID of the repository.
 // store: The repository's secret store.
 // repositoriesConfig: Configuration for the GitHub repositories.
 // sso: The IAM Identity Center configuration trusted by the role, nil for none.
 // provider: AWS provider configured for the specific account.
 func createAccountIAM(ctx *pulumi.Context,
 	account *awsModel.RepositoryAccount,
-	identityProviderArn string,
+	identityProviderArn pulumi.StringOutput,
+	ownerID string,
+	repositoryID pulumi.IntOutput,
 	store *secrets.Store,
 	repositoriesConfig *repositories.Config,
 	sso *awsConf.SSO,
@@ -60,6 +64,8 @@ func createAccountIAM(ctx *pulumi.Context,
 		ctx,
 		account,
 		identityProviderArn,
+		ownerID,
+		repositoryID,
 		repositoriesConfig,
 		tags,
 		truncatedRepository,
@@ -88,6 +94,8 @@ func createAccountIAM(ctx *pulumi.Context,
 // ctx: Pulumi context for resource management.
 // account: The repository account configuration.
 // identityProviderArn: ARN of the AWS IAM Identity Provider for GitHub OIDC.
+// ownerID: Numeric ID of the repository owner.
+// repositoryID: Numeric ID of the repository.
 // repositoriesConfig: Configuration for the GitHub repositories.
 // tags: Tags to be applied to the IAM role.
 // truncatedRepository: Truncated name of the repository for naming purposes.
@@ -96,7 +104,9 @@ func createAccountIAM(ctx *pulumi.Context,
 // provider: AWS provider configured for the specific account.
 func createRole(ctx *pulumi.Context,
 	account *awsModel.RepositoryAccount,
-	identityProviderArn string,
+	identityProviderArn pulumi.StringOutput,
+	ownerID string,
+	repositoryID pulumi.IntOutput,
 	repositoriesConfig *repositories.Config,
 	tags map[string]string,
 	truncatedRepository string,
@@ -104,7 +114,12 @@ func createRole(ctx *pulumi.Context,
 	sso *awsConf.SSO,
 	provider *aws.Provider,
 ) (*iam.Role, error) {
-	roleDoc, _ := json.Marshal(trustPolicy(identityProviderArn, *repositoriesConfig.Owner, *account.Repository, sso))
+	roleDoc, _ := pulumi.All(identityProviderArn, repositoryID).ApplyT(func(args []any) (string, error) {
+		arn, _ := args[0].(string)
+		id, _ := args[1].(int)
+		doc, err := json.Marshal(trustPolicy(arn, *repositoriesConfig.Owner, ownerID, *account.Repository, id, sso))
+		return string(doc), err
+	}).(pulumi.StringOutput)
 
 	role, rErr := libRole.Create(
 		ctx,
@@ -112,7 +127,7 @@ func createRole(ctx *pulumi.Context,
 		&libRole.CreateOptions{
 			Name:             pulumi.Sprintf("ci-%s-%s", truncatedRepository, ciPostfix),
 			Description:      pulumi.String(fmt.Sprintf("GitHub Repository: %s", *account.Repository)),
-			AssumeRolePolicy: pulumi.String(roleDoc),
+			AssumeRolePolicy: roleDoc,
 			Labels:           tags,
 			PulumiOptions: []pulumi.ResourceOption{
 				pulumi.Provider(provider),
@@ -127,16 +142,7 @@ func createRole(ctx *pulumi.Context,
 		return nil, rErr
 	}
 
-	policyDoc, _ := json.Marshal(map[string]any{
-		"Version": "2012-10-17",
-		"Statement": []map[string]any{
-			{
-				"Effect":   "Allow",
-				"Action":   account.IAMPermissions,
-				"Resource": "*",
-			},
-		},
-	})
+	policyDoc, _ := json.Marshal(permissionsPolicy(account.IAMPermissions))
 	policy, pErr := libPolicy.Create(
 		ctx,
 		fmt.Sprintf("ci-%s-%s", *account.Repository, *account.ID),
@@ -191,4 +197,19 @@ func createRole(ctx *pulumi.Context,
 	}
 
 	return role, nil
+}
+
+// permissionsPolicy builds the policy document which allows the actions on all resources.
+// actions: The allowed IAM actions.
+func permissionsPolicy(actions []string) map[string]any {
+	return map[string]any{
+		"Version": "2012-10-17",
+		"Statement": []map[string]any{
+			{
+				"Effect":   "Allow",
+				"Action":   actions,
+				"Resource": "*",
+			},
+		},
+	}
 }
