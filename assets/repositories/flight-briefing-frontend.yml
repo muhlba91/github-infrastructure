@@ -17,6 +17,7 @@ rulesets:
       - Markdown Lint
       - Actionlint
       - Containerfile Lint
+      - Shell Lint
       - Secret Scan
       - Lint
       - Test
