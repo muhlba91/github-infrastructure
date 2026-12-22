@@ -14,7 +14,13 @@ enablePages: true
 rulesets:
   branch:
     enabled: true
-    requiredChecks: [] # TODO: add required checks when CI is set up
+    requiredChecks:
+      - Dependency Review
+      - Conform
+      - Markdown Lint
+      - Actionlint
+      - Secret Scan
+      - Build
 
 accessPermissions:
   vault:
