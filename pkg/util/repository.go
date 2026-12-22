@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/rs/zerolog/log"
 	"gopkg.in/yaml.v3"
@@ -14,8 +15,12 @@ import (
 	"github.com/muhlba91/github-infrastructure/pkg/model/config/repository"
 )
 
+// repositoryExtension is the file extension of the repository configuration files.
+const repositoryExtension = ".yml"
+
 // ParseRepositoriesFromFiles reads the repository configuration files from the specified directory.
-// Mistakes which would silently drop settings, and so delete their resources, fail.
+// Mistakes which would silently drop repositories or settings, and so delete their resources, fail.
+// Hidden files are skipped, unless they end in .yml (e.g. .github.yml).
 // dir: The directory with the repository configuration files.
 func ParseRepositoriesFromFiles(dir string) ([]*repository.Config, error) {
 	entries, err := os.ReadDir(dir)
@@ -26,35 +31,49 @@ func ParseRepositoriesFromFiles(dir string) ([]*repository.Config, error) {
 
 	var repos []*repository.Config
 	for _, e := range entries {
-		full := filepath.Join(dir, e.Name())
-		b, rErr := os.ReadFile(full)
-		if rErr != nil {
-			log.Err(rErr).Msgf("[repository] error reading repository configuration file: %s", full)
-			return nil, rErr
+		if strings.HasPrefix(e.Name(), ".") && !strings.HasSuffix(e.Name(), repositoryExtension) {
+			continue
 		}
 
-		r, pErr := parseRepository(b)
+		full := filepath.Join(dir, e.Name())
+		r, pErr := parseRepositoryFile(full)
 		if pErr != nil {
-			log.Err(pErr).Msgf("[repository] error parsing repository configuration file: %s", full)
+			log.Err(pErr).Msgf("[repository] error loading repository configuration file: %s", full)
 			return nil, pErr
 		}
 		repos = append(repos, r)
 	}
 
+	if len(repos) == 0 {
+		eErr := fmt.Errorf("no repository configuration files in %q", dir)
+		log.Err(eErr).Msg("[repository] error reading repository configurations")
+		return nil, eErr
+	}
+
 	return repos, nil
 }
 
-// parseRepository decodes a repository configuration. It fails on unknown keys, keys without a value, further YAML
-// documents and a missing name.
-// b: The content of the repository configuration file.
-func parseRepository(b []byte) (*repository.Config, error) {
+// parseRepositoryFile decodes a repository configuration file. It fails on unknown keys, keys or list items without a
+// value, float values, further YAML documents and a name which does not match the file name.
+// path: The path of the file.
+func parseRepositoryFile(path string) (*repository.Config, error) {
+	name, ok := strings.CutSuffix(filepath.Base(path), repositoryExtension)
+	if !ok {
+		return nil, fmt.Errorf("file name must end in %q", repositoryExtension)
+	}
+
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+
 	var r repository.Config
 	decoder := yaml.NewDecoder(bytes.NewReader(b))
 	decoder.KnownFields(true)
-	if err := decoder.Decode(&r); err != nil {
-		return nil, err
+	if dErr := decoder.Decode(&r); dErr != nil {
+		return nil, dErr
 	}
-	if dErr := decoder.Decode(&yaml.Node{}); !errors.Is(dErr, io.EOF) {
+	if mErr := decoder.Decode(&yaml.Node{}); !errors.Is(mErr, io.EOF) {
 		return nil, errors.New("more than one YAML document")
 	}
 
@@ -62,27 +81,28 @@ func parseRepository(b []byte) (*repository.Config, error) {
 	if yErr := yaml.Unmarshal(b, &document); yErr != nil {
 		return nil, yErr
 	}
-	if key := emptyKey(&document); key != "" {
-		return nil, fmt.Errorf("key %q has no value", key)
+	if line := invalidLine(&document); line != 0 {
+		return nil, fmt.Errorf("line %d: missing or float value", line)
 	}
 
-	if r.Name == "" {
-		return nil, errors.New("the repository has no name")
+	if r.Name == "" || r.Name != name {
+		return nil, fmt.Errorf("repository name %q does not match the file name %q", r.Name, name)
 	}
 
 	return &r, nil
 }
 
-// emptyKey returns the first key without a value, or an empty string.
+// invalidLine returns the line of the first key or list item without a value, or with a float value, or 0.
+// The decoder would drop the former, and truncate the latter in integer fields.
 // node: The YAML node to search.
-func emptyKey(node *yaml.Node) string {
-	for i, child := range node.Content {
-		if node.Kind == yaml.MappingNode && i%2 == 1 && child.ShortTag() == "!!null" {
-			return node.Content[i-1].Value
+func invalidLine(node *yaml.Node) int {
+	for _, child := range node.Content {
+		if child.ShortTag() == "!!null" || child.ShortTag() == "!!float" {
+			return child.Line
 		}
-		if key := emptyKey(child); key != "" {
-			return key
+		if line := invalidLine(child); line != 0 {
+			return line
 		}
 	}
-	return ""
+	return 0
 }

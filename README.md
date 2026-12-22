@@ -162,7 +162,7 @@ vault:
 
 #### Repository YAML
 
-Repositories are defined in YAML format. For each repository to create a YAML file must be created in [assets/repositories/](assets/repositories/). The run fails on unknown keys, keys without a value, a second YAML document and a missing `name`.
+Repositories are defined in YAML format. For each repository to create a YAML file must be created in [assets/repositories/](assets/repositories/). The file must be named `<name>.yml`, after the repository. The run fails on unknown keys, keys or list items without a value, float values, a second YAML document, a `name` which differs from the file name, files other than `.yml` (except hidden ones) and an empty directory.
 
 The format is described in the [template](assets/templates/repository.yml).
 
