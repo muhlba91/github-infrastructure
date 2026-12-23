@@ -151,6 +151,8 @@ github.com/muesli/termenv v0.16.0 h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc
 github.com/muesli/termenv v0.16.0/go.mod h1:ZRfOIKPFDYQoDFF4Olj7/QJbW60Ol/kL1pU3VfY/Cnk=
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261221194204-2bdea1866690 h1:BrZ5yrROjHHsBA9bmmaHyJdrXwQU2o/W2HSrUHyKHF0=
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261221194204-2bdea1866690/go.mod h1:d8bd7YdTvPB0f9ejPBBKupRgBZXSAyLynVbfA+vZJX8=
+github.com/muhlba91/pulumi-shared-library v0.0.0-20261223060143-42919e04581c h1:8L6WwwBZDv9/wNHZrJRc46E6lvxeS2TFjREhVEfYQ2M=
+github.com/muhlba91/pulumi-shared-library v0.0.0-20261223060143-42919e04581c/go.mod h1:z9CzJFpt/SBODShroKVqcw2QBaCTrLvBTIUuEYvs6RI=
 github.com/opentracing/basictracer-go v1.1.0 h1:Oa1fTSBvAl8pa3U+IJYqrKm0NALwH9OsgwOqDv4xJW0=
 github.com/opentracing/basictracer-go v1.1.0/go.mod h1:V2HZueSJEp879yv285Aap1BS69fQMD+MNP1mRs6mBQc=
 github.com/opentracing/opentracing-go v1.1.0/go.mod h1:UkNAQd3GIcIGf0SeVgPpRdFStlNbqXla1AfSYxPUl2o=
