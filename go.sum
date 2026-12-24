@@ -183,6 +183,8 @@ github.com/pulumi/pulumi-gcp/sdk/v10 v10.6.0 h1:4TxPXlK21kcIEufX5ZnIl7mOhHJcBPT5
 github.com/pulumi/pulumi-gcp/sdk/v10 v10.6.0/go.mod h1:rHpwwnN7FjT7wWCYOuPEUlo92EOIBrjxSZteGIxgyRw=
 github.com/pulumi/pulumi-github/sdk/v6 v6.15.1 h1:pO/3GeQ9ZcYwk1WuDCEUfszZuZN7HDWfvrS31yC5/UE=
 github.com/pulumi/pulumi-github/sdk/v6 v6.15.1/go.mod h1:ZEY9AQt6RCbcKVxLEFTNZa+UIJX0vWEnsBlmeRVwgoU=
+github.com/pulumi/pulumi-github/sdk/v6 v6.15.2 h1:5g1RDGEqp7fvDGk7CRLaslEcgEj4MlMIy3ArBijSmjE=
+github.com/pulumi/pulumi-github/sdk/v6 v6.15.2/go.mod h1:FxKgIum/Fw0EdPudY1pMUeSvElVB9cLRJhkluz0s5Es=
 github.com/pulumi/pulumi-gitlab/sdk/v10 v10.6.0 h1:E+UrLz4xXlExTE19TNnZ7wvkQPoYzDDf5IOfJsrYnHc=
 github.com/pulumi/pulumi-gitlab/sdk/v10 v10.6.0/go.mod h1:QRncRfU2mHQCf+2p3BIgsHhwLBwhE9Pq4nDiNSWbrNs=
 github.com/pulumi/pulumi-random/sdk/v4 v4.21.6 h1:BJwl6OVO9rVhHeiqJaujCOG7R4ZXBr0mypWNuuaCQfA=
