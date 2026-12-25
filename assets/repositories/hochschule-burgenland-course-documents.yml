@@ -19,8 +19,10 @@ rulesets:
       - Actionlint
       - Markdown
       - Gitleaks
-      - Compile Assignments
-      - Compile Slides
+      - Compile Assignments (softwaremanagement_2, ws2026)
+      - Compile Assignments (platform_engineering, ss2026)
+      - Compile Slides (softwaremanagement_2)
+      - Compile Slides (platform_engineering)
 
 accessPermissions:
   vault:
