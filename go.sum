@@ -167,6 +167,8 @@ github.com/muhlba91/pulumi-shared-library v0.0.0-20261226200501-b8b62d58b648 h1:
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261226200501-b8b62d58b648/go.mod h1:cd4uuOdj1A5GqT624OGfivE70xkPz9M+o5voOF9a0UE=
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261229024654-1d2efe71cefb h1:sYM6DJ9yQ7uABG8F6IU8KVvIBbJsULw8LueiHrp2+rY=
 github.com/muhlba91/pulumi-shared-library v0.0.0-20261229024654-1d2efe71cefb/go.mod h1:cd4uuOdj1A5GqT624OGfivE70xkPz9M+o5voOF9a0UE=
+github.com/muhlba91/pulumi-shared-library v0.0.0-20261229202430-41b5224ed884 h1:uSZyXObGAiC9r4CKezC0TgPSKl3NSqI6MZ7ekdnaLQs=
+github.com/muhlba91/pulumi-shared-library v0.0.0-20261229202430-41b5224ed884/go.mod h1:cd4uuOdj1A5GqT624OGfivE70xkPz9M+o5voOF9a0UE=
 github.com/opentracing/basictracer-go v1.1.0 h1:Oa1fTSBvAl8pa3U+IJYqrKm0NALwH9OsgwOqDv4xJW0=
 github.com/opentracing/basictracer-go v1.1.0/go.mod h1:V2HZueSJEp879yv285Aap1BS69fQMD+MNP1mRs6mBQc=
 github.com/opentracing/opentracing-go v1.1.0/go.mod h1:UkNAQd3GIcIGf0SeVgPpRdFStlNbqXla1AfSYxPUl2o=
