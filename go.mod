@@ -3,7 +3,7 @@ module github.com/muhlba91/github-infrastructure
 go 1.27.5
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261231161300-df7f18fc690b
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20270102021628-c47bddcfaee2
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.58.0
 	github.com/pulumi/pulumi-gcp/sdk/v10 v10.6.0
 	github.com/pulumi/pulumi-github/sdk/v6 v6.15.2
@@ -11,7 +11,7 @@ require (
 	github.com/pulumi/pulumi-vault/sdk/v7 v7.15.1
 	github.com/pulumi/pulumi/sdk/v3 v3.284.0
 	github.com/pulumiverse/pulumi-scaleway/sdk v1.65.0
-	github.com/rs/zerolog v1.35.1
+	github.com/rs/zerolog v1.36.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
